@@ -37,13 +37,24 @@ jobs:
               with:
                 username: ${{ vars.DOCKERHUB_USERNAME }}
                 password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-            - name: Docker Build and Push
+        
+            - name: Docker build and push
               uses: docker/build-push-action@v7
               with:
-                context: ./frontend/Dockerfile.multistage
-                push: true
-                tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend:latest
+                push: true  
+                tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-advanced:latest
+
+            # - name: Docker setup [login]
+            #   uses: docker/login-action@v4
+            #   with:
+            #     username:\\
+
+            # - name: Docker Build and Push
+            #   uses: docker/build-push-action@v7
+            #   with:
+            #     context: ./frontend/Dockerfile.multistage
+            #     push: true
+            #     tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend:latest
             
                 
 
