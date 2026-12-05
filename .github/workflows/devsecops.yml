@@ -15,20 +15,23 @@ on:
     # pull_request:
     #     branches: [mega-project]
     # workflow_dispatch:
- 
+
 jobs:
     code-quality:
-      uses: ./.github/workflows/code-quality.yml
-      
+        uses: ./.github/workflows/code-quality.yml
+
     secret-scanning:
-      uses: ./.github/workflows/code-quality.yml
+        uses: ./.github/workflows/secret-scanning.yml
+
+    dependency-scanning:
+        uses: ./.github/workflows/dependency-scan.yml
     # prep:
     #     runs-on: ubuntu-latest
     #     outputs:
-            # tag:
+    # tag:
     #     steps:
     #         - id: t
-            #   run: echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+    #   run: echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
     # secret-scanning:
     #     uses: ./.github/workflows/secret-scanning.yml
@@ -40,4 +43,3 @@ jobs:
     # sonar-qube:
     #     uses: ./.github/workflows/sonar-scan.yml
     #     secrets: inherit
-  
