@@ -1,0 +1,40 @@
+# to run the end to end devsecops pipeline
+
+name: DevSecOps
+
+on:
+    push:
+        branches: [main]
+    #     branches: [mega-project]
+    #     paths:
+    #         - "backend/**"
+    #         - "frontend/**"
+    #         - "ai-service/**"
+    #         - ".github/workflows/**"
+    #         - "sonar-project.properties"
+    # pull_request:
+    #     branches: [mega-project]
+    # workflow_dispatch:
+
+jobs:
+    code-quality:
+      uses: ./.github/workflows/code-quality.yml
+    # prep:
+    #     runs-on: ubuntu-latest
+    #     outputs:
+            # tag:
+    #     steps:
+    #         - id: t
+            #   run: echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+    # secret-scanning:
+    #     uses: ./.github/workflows/secret-scanning.yml
+    # dependency-checks:
+    #     uses: ./.github/workflows/dependency-scan.yml
+    # docker-checks:
+    #     uses: ./.github/workflows/docker-scans.yml
+    #     secrets: inherit
+    # sonar-qube:
+    #     uses: ./.github/workflows/sonar-scan.yml
+    #     secrets: inherit
+  
