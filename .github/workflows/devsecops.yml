@@ -15,9 +15,12 @@ on:
     # pull_request:
     #     branches: [mega-project]
     # workflow_dispatch:
-
+ 
 jobs:
     code-quality:
+      uses: ./.github/workflows/code-quality.yml
+      
+    secret-scanning:
       uses: ./.github/workflows/code-quality.yml
     # prep:
     #     runs-on: ubuntu-latest
